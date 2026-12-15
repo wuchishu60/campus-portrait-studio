@@ -1,0 +1,76 @@
+<section id="choose" class="wrap">
+<div class="ruled"><h2>你想讓誰看見哪一面？</h2>
+<p class="lead">先想像讀者是面試官、新生或逛市集的顧客。選擇最貼近這次用途的人設，照片裡的動作與場景就有了方向。</p>
+<div class="looks live" role="group" aria-label="選擇校園人設" hidden>ROLE_PICKER</div>
+<p class="fine live" hidden>圖例為 AI 虛構的成年大學生。選擇的是情境，任何人都能使用這六種風格。</p></div>
+<details class="primer"><summary>第一次使用？跟著三個步驟做</summary>
+<ol><li>準備一張光線均勻、五官清楚的本人照片，或在下方下載所選情境的 AI 練習照。</li>
+<li>調整提示詞後，開啟 <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>，附加照片並貼上完整指令。更換情境時，請重新附上同一張原照。</li>
+<li>比對五官、手勢和裁切。若要調整，另貼第二輪修改句。下載滿意的成品，再到「我的個人頁」放入照片和真實經驗。</li></ol>
+</details>
+</section>
+<section class="wrap block" id="prompt">
+<h2>設定人像場景與穿搭</h2>
+<p class="lead">這裡會產生文字指令。請到 ChatGPT 附上照片生圖，回來製作個人頁。</p>
+<div class="studio live" hidden>
+<div class="target">
+<div class="photo shot3" id="scenePic" role="img" aria-label="影像創作示意照"></div>
+<div class="spread"><h3 id="sceneName"></h3><button class="inklink" id="examplePhoto"><svg aria-hidden="true"><use href="#down"/></svg>下載練習照</button></div>
+<p id="tip"></p><p role="status" class="msg" id="photoStatus"></p></div>
+<div class="fields">
+<div class="pair"><div><label for="scene">校園人設</label><select id="scene">ROLE_OPTIONS</select></div>
+<div><label for="shape">畫面比例</label><select id="shape"><option value="1:1">1:1　頭像</option><option value="4:5">4:5　人像貼文</option><option value="16:9">16:9　簡報封面</option><option value="9:16">9:16　限時動態</option></select></div></div>
+<div class="pair"><div><label for="purpose">使用場合</label><input id="purpose" maxlength="70" placeholder="例如，校園市集海報"></div>
+<div><label for="traits">想呈現的特質</label><input id="traits" maxlength="55" placeholder="例如，細心、親切"></div></div>
+<label for="wear">服裝設定</label><select id="wear"><option value="scene">依情境搭配</option><option value="keep">保留原照服裝</option><option value="custom">自訂穿搭</option></select>
+<div id="outfitLine" hidden><label for="outfit">我的穿搭</label><input id="outfit" maxlength="100" placeholder="例，白色上衣搭灰綠圍裙"></div>
+<div class="spread"><label for="photoPrompt">可直接複製的人像指令</label><button id="reset" class="inklink">用預設值</button></div>
+<textarea id="photoPrompt" readonly rows="8"></textarea>
+<div class="actions"><button class="btn primary" data-copy="photoPrompt"><svg aria-hidden="true"><use href="#copy"/></svg>複製人像指令</button><a class="under" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT</a></div>
+<p id="photoPromptMsg" class="msg" role="status"></p>
+<details><summary>結果需要微調？只改一個地方</summary>
+<label for="problem">選擇問題</label><select id="problem"><option value="scene">調整這個場景的細節</option><option value="identity">五官不像本人</option><option value="light">光線太暗</option><option value="ratio">構圖沒有留白</option></select>
+<label for="fix">第二輪修改句</label><textarea id="fix" readonly rows="3"></textarea><button class="btn" data-copy="fix">複製修改句</button><p id="fixMsg" class="msg" role="status"></p>
+</details></div></div>
+<details class="all"><summary>看六種人設的完整指令與自介範例</summary><p>以下句子為課堂示例，寫自己的簡介時，請換成親身經驗。</p>ALL_SCENES</details>
+<noscript>互動選擇與個人頁匯出需要 JavaScript。可以展開上方清單直接複製指令，或下載頁首的指令集。</noscript>
+</section>
+<section class="profile" id="profile"><div class="wrap block">
+<h2>用真實經驗寫個人頁</h2>
+<p class="lead">想讓別人看見「細心」，就寫下你曾留意什麼、做了什麼。填完後，可下載一份獨立的 HTML 個人網頁。</p>
+<div class="question live" hidden><strong id="ask"></strong><p id="sampleBio"></p><button id="tryBio" class="inklink">試填這個範例</button></div>
+<div class="studio live profile-grid" hidden>
+<div class="fields">
+<div class="pair"><div><label for="name">名字或暱稱</label><input id="name" maxlength="36" placeholder="你希望別人怎麼稱呼你？" autocomplete="off"></div>
+<div><label for="major">科系與年級（選填）</label><input id="major" maxlength="50" placeholder="例，行銷系三年級"></div></div>
+<label for="story">一件你做過的事</label><textarea id="story" rows="3" maxlength="340" placeholder="我注意到⋯⋯，所以我⋯⋯"></textarea>
+<label for="goal">下一步想嘗試什麼？（選填）</label><input id="goal" maxlength="110">
+<label for="keywords">個人關鍵字（選填）</label><input id="keywords" maxlength="70">
+<label for="link">作品連結（選填）</label><input id="link" type="url" maxlength="1500" placeholder="https://..." aria-describedby="linkNote">
+<p class="fine" id="linkNote">請貼上可公開瀏覽的 HTTPS 網址。</p>
+<label for="portraitFile">放入自己的照片（選填）</label>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="portraitFile" aria-describedby="localNote">
+<p class="fine" id="localNote">照片只在你的瀏覽器處理，會嵌入下載的個人頁。使用 JPG、PNG 或 WebP，未選照片時顯示名字首字。</p>
+<button id="remove" class="inklink" hidden>移除照片</button>
+<p class="msg" id="fileNote" role="status"></p>
+</div>
+<div class="result">
+<div class="spread"><h3>個人頁預覽</h3><span class="fine" id="mode">尚未填寫</span></div>
+<div id="preview"></div>
+<label for="bio">可貼到社群的自我介紹</label><textarea id="bio" rows="4" readonly placeholder="依照你寫的內容整理，沒有填入的項目會略過。"></textarea>
+<div class="actions"><button class="btn primary" id="downloadPage"><svg aria-hidden="true"><use href="#down"/></svg>下載個人網頁</button><button class="btn" data-copy="bio">複製自介</button></div>
+<p class="msg" id="bioMsg" role="status"></p>
+<p class="fine">下載後雙擊檔案即可開啟。寄出前，確認文字、照片和作品連結都適合公開。重新整理前請先下載。</p>
+</div></div>
+</div></section>
+<section class="wrap block" id="assignment">
+<h2>課堂練習｜換個讀者</h2>
+<div class="exercise"><div><h3>同一個人，兩種讀者</h3><p>拿同一張原照，分別替實習主管和校園市集的顧客製作人像。兩張照片各寫一句自介，比較你保留了什麼，又特地改了什麼。</p>
+<details><summary>看看賣場經營實務的例子</summary><p>假設你曾在市集把陶杯按容量分區。寫給實習主管時，說明你怎麼觀察顧客、調整貨架。寫給逛攤的同學時，直接邀請他們拿起不同尺寸，看看哪只拿起來最順手。</p><p>照片也要配合。履歷可選背景簡單的頭肩照，市集介紹則讓杯子和示範的手勢一起入鏡。</p></details></div>
+<div><h3>交給同學，請他看三件事</h3><ul><li>只看照片，能猜出這張圖要用在哪裡嗎？</li><li>讀完簡介，能指出一句具體的行動嗎？</li><li>有沒有把虛構場景誤寫成真實經歷？</li></ul>
+<p>如果用途或行動不清楚，或把虛構場景寫成經歷，就改一句，再請同學看一次。</p><a class="under" download="六種校園人設_指令與學習單.txt" href="GUIDE_FILE">下載指令集與課堂學習單</a></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><p>校園寫真室　大學生實作版</p><p>六種人設、文字範例與 AI 人像為教學設計。個人頁只採用你填入的內容。</p><a href="#top">回頁首</a></div></footer>
+<script>SCENE_SCRIPT</script><script>PROFILE_SCRIPT</script><script>APP_SCRIPT</script>
+</body></html>
